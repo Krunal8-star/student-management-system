@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<style>
+
+    body{
+    color: #fff;
+    background-color: #e9ff99;
+    background-image:
+        radial-gradient(at 9% 89%, hsla(215, 90%, 73%, 1) 0px, transparent 50%),
+        radial-gradient(at 72% 6%, hsla(331, 74%, 64%, 1) 0px, transparent 50%),
+        radial-gradient(at 24% 19%, hsla(14, 90%, 74%, 1) 0px, transparent 50%),
+        radial-gradient(at 65% 6%, hsla(6, 79%, 76%, 1) 0px, transparent 50%),
+        radial-gradient(at 20% 98%, hsla(316, 72%, 64%, 1) 0px, transparent 50%),
+        radial-gradient(at 44% 9%, hsla(40, 96%, 77%, 1) 0px, transparent 50%),
+        radial-gradient(at 10% 9%, hsla(76, 65%, 63%, 1) 0px, transparent 50%);
+    min-height: 100vh;
+}
+</style>
+</head>
+
+<body class="bg-blue">
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-5">
+        Student Management System
+    </h1>
+
+    <!-- Add Student Form -->
+    <form action="/add" method="POST" class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="name"
+                   class="form-control"
+                   placeholder="Name"
+                   required>
+        </div>
+
+        <div class="col-md-4">
+            <input type="number"
+                   name="age"
+                   class="form-control"
+                   placeholder="Age"
+                   required>
+        </div>
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="grade"
+                   class="form-control"
+                   placeholder="Grade (A, B+)"
+                   required>
+        </div>
+
+        <div class="col-12">
+            <button type="submit"
+                    class="btn btn-success w-100">
+                Add Student
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Student Table -->
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student[0] }}</td>
+                    <td>{{ student[1] }}</td>
+                    <td>{{ student[2] }}</td>
+                    <td>{{ student[3] }}</td>
+
+                    <td>
+                        <a href="{{ url_for('delete_student', id=student[0]) }}"
+                           class="btn btn-danger btn-sm">
+                           Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5"
+                        class="text-center text-muted">
+                        No Student added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
